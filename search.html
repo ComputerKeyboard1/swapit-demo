@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>חיפוש | SwapIt</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&family=Rubik:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="search">
+  <header id="top"></header>
+  <main class="wrap">
+    <h1>מה מחפשים?</h1>
+    <div class="columns">
+      <form class="filters" id="filters">
+        <label for="words">מה לחפש?</label>
+        <div class="search-box"><input type="search" id="words" placeholder="מילה, או משפט שלם" autocomplete="off"></div>
+        <p class="help">אפשר גם במשפט: <button type="button" class="link" id="example">מישהו שיעזור לי בסטטיסטיקה השבוע בפחות מ־12 קרדיטים</button></p>
+        <details id="more" open><summary>סינון לפי תחום, זמן, מרחק ומחיר</summary>
+        <label for="category">תחום</label>
+        <select id="category"><option value="">כל התחומים</option></select>
+        <label for="mode">אופן</label>
+        <select id="mode"><option value="">הכול</option><option>פנים אל פנים</option><option>מקוון</option></select>
+        <label for="when">מתי</label>
+        <select id="when"><option value="99">בכל זמן</option><option value="2">ביומיים הקרובים</option><option value="7">בשבוע הקרוב</option></select>
+        <label for="far">מרחק מהקמפוס</label>
+        <select id="far"><option value="99">בכל מרחק</option><option value="0.5">עד חצי ק"מ</option><option value="1">עד 1 ק"מ</option><option value="3">עד 3 ק"מ</option></select>
+        <label for="price">מחיר מרבי: <b id="price-text"></b></label>
+        <input type="range" id="price" min="1" max="24" value="24">
+        <button type="button" class="link" id="clear">ניקוי הסינון</button></details>
+      </form>
+      <section aria-label="תוצאות">
+        <div class="line results-head">
+          <p id="found" role="status"></p>
+          <div class="tabs" role="group" aria-label="תצוגה"><button type="button" id="as-list" aria-pressed="true">רשימה</button><button type="button" id="as-map" aria-pressed="false">מפה</button></div>
+          <label>מיון: <select id="sort"><option value="rating">לפי דירוג</option><option value="price">לפי מחיר</option><option value="soon">לפי הזמינות הקרובה</option></select></label>
+        </div>
+        <div class="hints" id="hints"></div>
+        <div class="grid" id="results"></div>
+        <div id="map" hidden></div>
+      </section>
+    </div>
+  </main>
+  <footer id="bottom"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הצעה חדשה | SwapIt</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&family=Rubik:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="publish">
+  <header id="top"></header>
+  <main class="wrap">
+    <h1 id="page-title">מה בא לך להציע?</h1>
+    <p id="need-idea">אין לך רעיון? <a href="quiz.html">שמונה שאלות קצרות יעזרו למצוא</a></p>
+    <div class="columns form-side">
+      <form id="publish-form" class="sheet" novalidate>
+        <label for="title">כותרת</label>
+        <input type="text" id="title" maxlength="80" placeholder="למשל: שיעור גיטרה למתחילים">
+        <p class="error" id="title-error" role="alert"></p>
+
+        <label for="category">תחום</label>
+        <select id="category"></select>
+
+        <label for="text">תיאור</label>
+        <textarea id="text" rows="4" maxlength="600" aria-describedby="text-help"></textarea>
+        <p class="help" id="text-help">מה עושים במפגש ולמי זה מתאים. בין 30 ל־600 תווים.</p>
+        <p class="error" id="text-error" role="alert"></p>
+
+        <div class="pair">
+          <div><label for="minutes">משך המפגש</label>
+            <select id="minutes"><option value="30">30 דקות</option><option value="45">45 דקות</option><option value="60" selected>שעה</option><option value="90">שעה וחצי</option><option value="120">שעתיים</option></select></div>
+          <div><label for="mode">אופן</label>
+            <select id="mode"><option>פנים אל פנים</option><option>מקוון</option></select></div>
+        </div>
+
+        <div id="place-row"><label for="place">אזור המפגש</label>
+          <input type="text" id="place" placeholder="למשל: הספרייה בקמפוס">
+          <p class="error" id="place-error" role="alert"></p></div>
+
+        <div class="pair">
+          <div><label for="days">תאריך</label><input type="date" id="days"></div>
+          <div><label for="hour">שעה</label><input type="time" id="hour" value="18:00"></div>
+        </div>
+        <p class="error" id="days-error" role="alert"></p>
+
+        <div id="repeat-row" hidden><label for="repeat">חוזר על עצמו?</label>
+          <select id="repeat"><option value="">חד־פעמי</option><option>כל יום</option><option>כל שבוע</option><option>כל חודש</option><option>כל שנה</option></select></div>
+
+        <div class="pair">
+          <div><label for="kind">סוג תיאום</label>
+            <select id="kind"><option value="flex">זמינות גמישה, אני מאשרת כל בקשה</option><option value="fixed">מועד קבוע, ההרשמה מיידית</option></select></div>
+          <div><label for="max">מכסת משתתפים</label><input type="number" id="max" min="1" max="30" value="1" disabled></div>
+        </div>
+
+        <div class="pair">
+          <div><label for="prep">זמן הכנה, בדקות</label><input type="number" id="prep" min="0" max="240" value="0"></div>
+          <div><label for="gear">ציוד שאני מביאה</label><input type="text" id="gear" placeholder="אפשר להשאיר ריק"></div>
+        </div>
+
+        <label class="check"><input type="checkbox" id="unique"> זה ידע ייחודי, שמעט סטודנטים יכולים להציע</label>
+
+        <fieldset id="image-choice"><legend>תמונה להצעה</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="picture" value="art" checked>איור של התחום</label>
+            <label class="chip"><input type="radio" name="picture" value="ai">תמונה מבינה מלאכותית</label>
+            <label class="chip"><input type="radio" name="picture" value="file">תמונה שלי</label>
+          </div></fieldset>
+        <div id="ai-row" hidden><label for="prompt">מה רואים בתמונה?</label>
+          <textarea id="prompt" rows="2" maxlength="200" placeholder="למשל: יוגה על הדשא בשקיעה"></textarea>
+          <button type="button" class="second" id="make">יצירת תמונה</button>
+          <p class="help" id="make-help" role="status">אפשר לנסות עד 3 פעמים.</p></div>
+        <div id="file-row" hidden><label for="file">קובץ תמונה</label>
+          <input type="file" id="file" accept="image/jpeg,image/png,image/webp" aria-describedby="file-help">
+          <p class="help" id="file-help">עד 5MB, מסוג JPG, PNG או WebP. אחרים יראו אותה רק אחרי בדיקה.</p>
+          <p class="error" id="file-error" role="alert"></p></div>
+
+        <label class="check"><input type="checkbox" id="agree"> ההצעה אינה בכסף, אינה מכירה או השכרה, ואינה שירות שדורש רישיון מקצועי</label>
+        <p class="error" id="agree-error" role="alert"></p>
+        <div class="line buttons"><button class="main" id="send">פרסום ההצעה</button><button type="button" class="second" id="draft">שמירה כטיוטה</button></div>
+      </form>
+
+      <aside class="preview">
+        <section class="advice" aria-live="polite">
+          <h2>המחיר המומלץ</h2>
+          <p class="number"><img class="coin" src="images/coin.png" width="52" height="52" alt=""><b id="advice"></b> קרדיטים</p>
+          <p id="reasons"></p>
+          <label for="price">המחיר שלך: <b id="price-text"></b></label>
+          <input type="range" id="price">
+          <p class="line range"><span id="low"></span><span id="high"></span></p>
+        </section>
+        <h2>ככה זה ייראה</h2>
+        <div id="card"></div>
+      </aside>
+    </div>
+  </main>
+  <footer id="bottom"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/publish.js"></script>
+</body>
+</html>

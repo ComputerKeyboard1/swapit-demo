@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>פרטי ההצעה | SwapIt</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&family=Rubik:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="offer">
+  <header id="top"></header>
+  <main class="wrap" id="offer"></main>
+  <dialog id="report">
+    <form method="dialog" id="report-form">
+      <h2>דיווח על ההצעה</h2>
+      <p class="muted">הדיווח מגיע למנהל המערכת. מי שדיווחת עליו לא יידע שזה הגיע ממך.</p>
+      <label for="why">מה קרה?</label>
+      <select id="why"><option>התנהגות פוגענית</option><option>הצעה אסורה</option><option>תמונה או תוכן לא ראויים</option><option>התחזות</option><option>אי־הגעה חוזרת</option><option>ניצול לרעה של קרדיטים</option><option>אחר</option></select>
+      <label for="more">כמה מילים</label>
+      <textarea id="more" rows="2" maxlength="500"></textarea>
+      <p class="error" id="report-error" role="alert"></p>
+      <div class="line"><button class="main" value="send">שליחת הדיווח</button><button class="second" value="">ביטול</button></div>
+    </form>
+  </dialog>
+  <footer id="bottom"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/offer.js"></script>
+</body>
+</html>

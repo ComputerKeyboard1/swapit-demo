@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הקרדיטים שלי | SwapIt</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&family=Rubik:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="credits">
+  <header id="top"></header>
+  <main>
+    <section class="wallet"><div class="wrap">
+      <h1><img class="coin" src="images/coin.png" width="64" height="64" alt=""> הקרדיטים שלי</h1>
+      <div class="sums">
+        <p><b id="free"></b> זמינים עכשיו</p>
+        <p><b id="held"></b> מוקפאים בבקשות פתוחות</p>
+        <p><b id="total"></b> בסך הכול</p>
+      </div>
+    </div></section>
+    <div class="wrap columns form-side">
+      <section>
+        <h2>כל התנועות</h2>
+        <ul class="moves" id="moves"></ul>
+      </section>
+      <aside class="rules" id="rules">
+        <h2>איך זה עובד</h2>
+        <ul>
+          <li>שעת מפגש שווה 10 קרדיטים. נותן השירות בוחר מחיר עד 20% מעל או מתחת.</li>
+          <li>כששולחים בקשה הקרדיטים מוקפאים. הם עוברים רק אחרי ששני הצדדים אישרו שהמפגש התקיים.</li>
+          <li>ביטלת לפני שאושר? הקרדיטים חוזרים מיד. כללי הביטול המאוחר עוד לא נקבעו.</li>
+          <li>כל מי שמצטרף מקבל 20 קרדיטים להתחלה. הקרדיט הוא תודה על עזרה, ולא תשלום.</li>
+          <li>אי אפשר לקנות קרדיטים או להמיר אותם לכסף.</li>
+          <li>אפשר לקבל עד 100 קרדיטים בחודש. החודש קיבלת <b id="month"></b>.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+  <footer id="bottom"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/credits.js"></script>
+</body>
+</html>

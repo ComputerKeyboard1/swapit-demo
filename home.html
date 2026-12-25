@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>דף הבית | SwapIt</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&family=Rubik:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home">
+  <header id="top"></header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1 id="hello"></h1>
+          <form action="search.html" id="home-search" role="search">
+            <label for="words" class="hidden">חיפוש שירות</label>
+            <input type="search" id="words" placeholder="למשל: אימון, סטטיסטיקה, בישול">
+            <button class="main">חיפוש</button>
+          </form>
+          <div class="chips" id="categories"></div>
+        </div>
+        <aside class="next" id="next" aria-label="הפעילות הבאה שלי"></aside>
+      </div>
+    </section>
+    <div class="wrap" id="groups"></div>
+  </main>
+  <footer id="bottom"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

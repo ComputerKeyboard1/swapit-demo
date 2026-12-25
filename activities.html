@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הפעילויות שלי | SwapIt</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@800&family=Rubik:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="activities">
+  <header id="top"></header>
+  <main class="wrap">
+    <h1>הפעילויות שלי</h1>
+    <div class="tabs" role="group" aria-label="סוג הפעילות">
+      <button type="button" id="got" aria-pressed="true">שירותים שקיבלתי</button>
+      <button type="button" id="gave" aria-pressed="false">שירותים שנתתי</button>
+    </div>
+    <div id="list"></div>
+  </main>
+  <dialog id="finish">
+    <form method="dialog" id="finish-form">
+      <h2>איך הייתה הפעילות?</h2>
+      <p class="muted" id="finish-title"></p>
+      <fieldset class="rate">
+        <legend>הדירוג שלך</legend>
+        <div class="star-row" id="star-row"></div>
+      </fieldset>
+      <label for="review">כמה מילים, אם בא לך</label>
+      <textarea id="review" rows="3" maxlength="500"></textarea>
+      <div id="thanks-row"><label for="thanks">הודעת תודה שתצורף לקרדיטים</label>
+        <input type="text" id="thanks" maxlength="300"></div>
+      <p class="error" id="finish-error" role="alert"></p>
+      <div class="line"><button class="main" value="ok">אישור שהשירות ניתן</button><button class="second" value="">לא עכשיו</button></div>
+    </form>
+  </dialog>
+  <footer id="bottom"></footer>
+  <script src="js/data.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/activities.js"></script>
+</body>
+</html>
