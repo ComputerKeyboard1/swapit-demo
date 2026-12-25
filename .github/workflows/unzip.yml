@@ -1,0 +1,17 @@
+name: unzip
+on: [push]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -q swapit-demo-v6.zip -d /tmp/z
+          cp -r /tmp/z/swapit-demo/. .
+          find *.html README.md css js images -type f | LC_ALL=C sort | xargs cat | sha256sum
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add *.html README.md css js images
+          git commit -m "Add the demo files" && git push
