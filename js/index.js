@@ -88,7 +88,7 @@ byId("to-join").addEventListener("click", () => showLogin(false));
 
 byId("login-form").addEventListener("submit", function (event) {
   event.preventDefault();
-  const ok = byId("login-email").value.trim().toLowerCase() === "noa@post.bgu.ac.il" && byId("login-password").value === "swapit123";
+  const ok = byId("login-email").value.trim().toLowerCase() === "lia@post.bgu.ac.il" && byId("login-password").value === "swapit123";
   // הודעה אחידה, כדי לא לגלות אם הכתובת רשומה
   byId("login-error").textContent = ok ? "" : "הדוא\"ל או הסיסמה לא נכונים";
   if (!ok) return;
